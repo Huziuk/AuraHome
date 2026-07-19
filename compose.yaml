@@ -1,0 +1,22 @@
+﻿services:
+  aurahome-db:
+    image: postgres:16-alpine
+    container_name: aurahome-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: AuraSecurePassword2026
+      POSTGRES_DB: AuraDeviceDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  
+#  webclient:
+#    image: webclient
+#    build:
+#      context: .
+#      dockerfile: Src/Clients/WebClient/Dockerfile
+      
+volumes:
+  postgres_data:    
+
